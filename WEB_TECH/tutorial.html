@@ -1,0 +1,74 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tutorial Website — Frameset Example</title>
+  <style>
+    #second{
+        height: 20%;
+    
+    }
+  </style>
+</head>
+<frameset rows="120px,*,80px" frameborder="1" border="1"> <h1>TUTORIAL WEBSITE</h1>
+   
+  <frame name="header" title="tutorial website" />
+  <frameset cols="25%,25%,25%,25%" frameborder="1" id="second">
+    <frame src="Content.html" name="section1" title="Section 1" />
+    <frame src="Exercise.html" name="section2" title="Section 2" />
+    <frame src="Quizzes.html" name="section3" title="Section 3" />
+    <frame src="Book_Reference.html" name="section4" title="Section 4" />
+  </frameset>
+  <frame src="footer.html" name="footer" title="Footer Frame" />
+</frameset>
+<noframes>
+
+
+  <body>
+    
+  
+   
+  </body>
+
+
+
+</noframes>
+</html> -->
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Tutorial Website</title>
+</head>
+
+<frameset rows="100px,*,80px">
+
+  
+  <frame src="topics.html" name="topics" title="Topics">
+
+ 
+  <frameset cols="25%,25%,25%,25%">
+    <frame src="tutorial.html" name="tutorial" title="Tutorial">
+    <frame src="exercise.html" name="exercise" title="Exercise/Quizzes">
+    <frame src="video.html" name="video" title="Video">
+    <frame src="books.html" name="books" title="Books">
+  </frameset>
+
+ 
+  <frame src="footer.html" name="footer" title="Footer">
+
+</frameset>
+
+<noframes>
+  <body>
+    <h1>Frames not supported</h1>
+  </body>
+</noframes>
+</html>

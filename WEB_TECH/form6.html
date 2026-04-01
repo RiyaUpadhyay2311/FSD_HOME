@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Form Validation Example</title>
+  <style>
+    body{font-family:system-ui,Arial;margin:32px;background:#f7f8fb}
+    .card{background:#fff;border-radius:8px;padding:20px;max-width:540px;margin:auto;box-shadow:0 6px 18px rgba(20,20,40,0.06)}
+    label{display:block;margin-top:12px;font-weight:600}
+    input{width:100%;padding:10px;border:1px solid #ccd; border-radius:6px;margin-top:6px}
+    .error{color:#b00020;font-size:0.9rem;margin-top:6px}
+    .ok{color:#0b7a3f;font-size:0.9rem;margin-top:6px}
+    button{margin-top:16px;padding:10px 14px;border-radius:8px;border:0;background:#2563eb;color:white;font-weight:600;cursor:pointer}
+    small.hint{display:block;color:#666;margin-top:6px}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Sign up — validation demo</h2>
+    <form id="signup" novalidate>
+      <label for="name">Name</label>
+      <input id="name" name="name" type="text" required autocomplete="name" placeholder="Full name" />
+      <div id="nameErr" class="error" aria-live="polite"></div>
+
+      <label for="phone">Phone</label>
+      <input id="phone" name="phone" type="tel" inputmode="numeric" pattern="\d*" required placeholder="Digits only" />
+      <div id="phoneErr" class="error" aria-live="polite"></div>
+
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" required placeholder="you@example.com" />
+      <div id="emailErr" class="error" aria-live="polite"></div>
+
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" required placeholder="Exactly 8 chars & at least 2 special" maxlength="8" />
+      <small class="hint">Password must be exactly 8 characters long and include at least 2 special characters (non letters/numbers).</small>
+      <div id="passwordErr" class="error" aria-live="polite"></div>
+
+      <button type="submit">Submit</button>
+      <div id="result" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+
+  <script>
+    // Validation rules
+    const nameRe = /^[A-Za-z\u00C0-\u024F'\- ]+$/; // letters, spaces, basic latin-extended, apostrophe, hyphen
+    const phoneRe = /^\d+$/; // numeric digits only
+    // Email: we rely on browser's type=email plus a lightweight pattern to catch common mistakes.
+    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    // Password: exactly 8 characters AND at least 2 special characters (non-alphanumeric)
+    // Explanation: (?=.{8}$) ensures total length is 8. (?=(?:.*[^A-Za-z0-9]){2,}) ensures at least 2 specials.
+    const passwordRe = /^(?=.{8}$)(?=(?:.*[^A-Za-z0-9]){2,}).*$/;
+
+    const form = document.getElementById('signup');
+    const nameInput = document.getElementById('name');
+    const phoneInput = document.getElementById('phone');
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+
+    const nameErr = document.getElementById('nameErr');
+    const phoneErr = document.getElementById('phoneErr');
+    const emailErr = document.getElementById('emailErr');
+    const passwordErr = document.getElementById('passwordErr');
+    const result = document.getElementById('result');
+
+    // Utility to set error or ok
+    function showError(el, msg){ el.textContent = msg || ''; }
+
+    // Live validation handlers
+    nameInput.addEventListener('input', () => {
+      const v = nameInput.value.trim();
+      if(!v) { showError(nameErr, 'Name is required.'); return; }
+      if(!nameRe.test(v)) showError(nameErr, 'Use letters, spaces, apostrophe or hyphen only.');
+      else showError(nameErr, '');
+    });
+
+    // prevent non-digit key presses for phone (still allow navigation keys)
+    phoneInput.addEventListener('keydown', (e) => {
+      const allowed = ['Backspace','ArrowLeft','ArrowRight','Tab','Delete','Home','End'];
+      if(allowed.includes(e.key)) return;
+      if(/^[0-9]$/.test(e.key)) return;
+      e.preventDefault();
+    });
+
+    phoneInput.addEventListener('input', () => {
+      const v = phoneInput.value.trim();
+      if(!v) { showError(phoneErr, 'Phone is required.'); return; }
+      if(!phoneRe.test(v)) showError(phoneErr, 'Phone must contain digits only.');
+      else showError(phoneErr, '');
+    });
+
+    emailInput.addEventListener('input', () => {
+      const v = emailInput.value.trim();
+      if(!v) { showError(emailErr, 'Email is required.'); return; }
+      if(!emailRe.test(v)) showError(emailErr, 'Enter a valid email address.');
+      else showError(emailErr, '');
+    });
+
+    passwordInput.addEventListener('input', () => {
+      const v = passwordInput.value;
+      if(!v) { showError(passwordErr, 'Password is required.'); return; }
+      if(v.length !== 8) { showError(passwordErr, 'Password must be exactly 8 characters.'); return; }
+      if(!passwordRe.test(v)) showError(passwordErr, 'Password needs at least 2 special characters (non letters/numbers).');
+      else showError(passwordErr, '');
+    });
+
+    // On submit
+    form.addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      result.textContent = '';
+
+      const name = nameInput.value.trim();
+      const phone = phoneInput.value.trim();
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
+
+      let ok = true;
+
+      if(!name){ showError(nameErr, 'Name is required.'); ok = false; }
+      else if(!nameRe.test(name)){ showError(nameErr, 'Use letters, spaces, apostrophe or hyphen only.'); ok = false; }
+      else showError(nameErr, '');
+
+      if(!phone){ showError(phoneErr, 'Phone is required.'); ok = false; }
+      else if(!phoneRe.test(phone)){ showError(phoneErr, 'Phone must contain digits only.'); ok = false; }
+      else showError(phoneErr, '');
+
+      if(!email){ showError(emailErr, 'Email is required.'); ok = false; }
+      else if(!emailRe.test(email)){ showError(emailErr, 'Enter a valid email address.'); ok = false; }
+      else showError(emailErr, '');
+
+      if(!password){ showError(passwordErr, 'Password is required.'); ok = false; }
+      else if(password.length !== 8){ showError(passwordErr, 'Password must be exactly 8 characters.'); ok = false; }
+      else if(!passwordRe.test(password)){ showError(passwordErr, 'Password needs at least 2 special characters (non letters/numbers).'); ok = false; }
+      else showError(passwordErr, '');
+
+      if(!ok){ result.textContent = ''; return; }
+
+      // If you want to submit to a server, replace this block with fetch() or form.submit()
+      result.textContent = 'All good — form is valid (demo).';
+      result.className = 'ok';
+
+      // reset for demo
+      // form.reset();
+    });
+
+    // Optional: prevent pasting non-digit into phone field
+    phoneInput.addEventListener('paste', (e) => {
+      const text = (e.clipboardData || window.clipboardData).getData('text');
+      if(!/^\d+$/.test(text)) e.preventDefault();
+    });
+  </script>
+</body>
+</html>

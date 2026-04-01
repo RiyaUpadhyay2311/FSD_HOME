@@ -1,0 +1,162 @@
+WANT TO LEARN REACT:-https://react.dev/
+
+..if u don't want to use Framework then use Bundlers
+..A bundler is a tool that takes your React code (JSX, JS, CSS, images) and bundles them into optimized files that the browser can understand
+
+Vite and Parcel 
+
+
+1. why to learn React?
+..hype,job,tren,build UI
+..Makes easy to manage and bUild complex frontedn
+..It end up to compile in JS,HTML,CSS so only used in complex not for every
+
+
+2. why React created?
+...POP UP MESSAGES Problem 
+..no consistency in UI
+
+..State is managed by => JS and UI is managed by => DOM..we want both to be sync but not so React comes to in picture
+
+
+
+3. react is a library :- 
+Library vs Framework
+fRamework has strict rules whereas Library has not..
+
+4. Topics
+-> core of react(state or UI manipulation ,JSX)
+-> component Reusability
+-> Reusing of component (Props)
+-> How to propagate change(hooks)
+
+
+5. ADDITIONAL Addon to React
+
+-> Router(React don't have Router)
+-> state management (Don't have)
+   => Redux,Redux toolkit ,Zustand, content API
+-> class based component 
+   => legacy code
+->BAAS Apps
+   =>social media clone, e-commerce App
+
+
+
+
+
+...Making of React(INSTALLATION OF REACT)
+npx and npm nodepackage manager :- a package when you install Node :- allow you to download the libraries
+but if you do not want to download it just use NPX:- node package executor
+
+1. npx create-react-app :- 
+create-recat-app :- a utility means a software(by which you can make)
+..Creation of react by vite;->
+=> npm create vite@latest
+
+
+..Always starts with package.json
+-> web-vitasl :- track the performance of your application
+-> scripts :- they will run your projects
+
+
+..In terminals :- dir(command)
+PS C:\Users\HP\OneDrive\Desktop\FSD_HOME\REACT_JS\basic_react> dir
+
+
+    Directory: C:\Users\HP\OneDrive\Desktop\FSD_HOME\REACT_JS\basic_react
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----        11/27/2025  10:54 PM                .git
+d-----        11/27/2025  10:56 PM                node_modules
+d-----        11/27/2025  10:56 PM                public
+d-----        11/27/2025  10:56 PM                src
+-a----        11/27/2025  10:42 PM            310 .gitignore
+-a----        11/27/2025  10:51 PM         654683 package-lock.json
+-a----        11/27/2025  10:52 PM            852 package.json
+-a----        11/27/2025  10:42 PM           3359 README.md
+
+
+2. -> scripts :- they will run your projects
+.. in terminal :- for running scripts
+npm run start :- run on browser(microsoft edge)
+
+..In script you have builds
+your browser only know the js,html,css so build convert all the recat into js
+ ..now run npm run builds
+
+
+
+ 3. In index.js
+ React is the core 
+ ReactDOM is implementation on web like React native is for mobile app
+
+ReactDOM is a virtual DOM and it compare to the real DOM
+..it has a method createRoot
+=> root.render they rendering an App which is on  App.js:- which simply has |h1| in it :=> means we're writing html through js
+
+=>we didn't load the index.js inot index.html :- all done by react.scripts(present in package.json);- it loads the js file into html file
+
+
+4. in Vite it is load in html by <script></script> tags
+   ..if you want to return more than one html tags in App.jsx it will show an error 
+   ..So just wrap in a single tag or single element
+   <>....</> or <div>....</div> Knwon as fragment tags
+
+
+   ..Same things in basic_react :- donot need to make it as chai.jsx it will work on chai.js
+   Fragment problem is same in basic_react:- chai.js import into App.jss
+
+
+5. A conventional is that you have to take the first letter
+    of every component adn function name to be capital
+
+
+
+6. Custom React in normal as well as in vite
+
+..in app.jsx how to inject html and js
+.. varibles :- {}curly braces
+..in this {} we can write only EVALUATED EXPRESSION  not any consitional like
+{if(true) username}
+
+
+
+
+7. ....HOOKS
+..Creating 02counter by vite@latest
+
+for hooks :- import { useState } from 'react'............useState is a type of hooks
+>>>>useState is responsible for changing your state not just update ,this change will propagate to ur UI and React will manage ur UI ,it will update the variable in all places 
+
+
+
+8. VIRTUAL DOM AND FIBER :- react fiber :- github wala  
+https://github.com/acdlite/react-fiber-architecture
+
+
+9. Tailwind Css and prop :-
+projectname => 03tailwindprops
+tailwind css :- For installation :-https://v3.tailwindcss.com/docs/guides/vite 
+for using class :-https://tailwindcss.com/
+...In jsx they are not simple html so all the tags will be closed at last
+
+
+
+10. bgChanger :- a project related to background color changer
+
+
+11. hook(another type) :- useCallback:- ek fun ko chache(memory) mein rkhlo aur jb meinusko run kru to   jitna part use ho rha h hone do aur sbko tum smbhalo:- used in password generator
+
+..useCallback(function, dependencies) 
+...dependecies pass in array[] for eg:= if we click the number checkbox the password will change and same for character checkbox
+dependencies are length,numberAllowed, charAllowed and a method setPassword in passwordGenerator
+
+
+
+..useEffect hook :- for calling passwordGenerator :-  har chij ko jo previously aai hai use memory ya chache mein rkhta hai  
+
+..useRef :- for copy button in passwordGenerator so that it will copy the password only not the next line of lnegth and Numer checkbox and evrything 
+we pass the reference to it :- We have to create a variable for it

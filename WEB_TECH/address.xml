@@ -1,0 +1,24 @@
+<?xml version ="1.0"?>
+<!DOCTYPE address[
+<!ELEMENT address (name,city,state,pincode)>
+<!ELEMENT name (fn,ln)>
+<!ELEMENT city (#PCDATA)>
+<!ELEMENT state (#PCDATA)>
+<!ELEMENT pincode (#PCDATA)>
+<!ELEMENT fn (#PCDATA)>
+<!ELEMENT ln (#PCDATA)>
+
+]>
+<address>
+        <name>
+        <fn>RIYA</fn>
+        <ln>UPADHYAY</ln>
+        </name>
+        <city>GHAZIABAD</city>
+        <state>UP</state>
+        <!-- not parse the special character so & with first and last  -->
+
+         <pincode>&lt;</pincode> 
+         <!-- OR -->
+         <!-- <pincode>&lt;</pincode>  -->
+</address>

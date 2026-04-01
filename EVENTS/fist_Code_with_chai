@@ -1,0 +1,110 @@
+                  WINDOW
+                     |
+                  DOCUMENT
+                     |
+                    HTML
+                  |      |
+                HEAD     BODY
+              |   |           |     
+        title     metatag     DIV
+          |        |          |  |
+    attribute    textnode     H1  P
+
+
+1. innerContent and textContent:
+ hidden data shown by textContent but not by innerContent
+
+2.:::::::::::selectors:::::::::::
+
+.querySelector:- give the fisrt h1 
+
+'quesrySelectorAll:- gives all the h1 in ypur html code
+
+
+
+3.
+const tempList = document.querySelectorAll('li')
+
+undefined
+tempList
+NodeList(3) [li, li, li]0: li1: li2: lilength: 3[[Prototype]]: NodeList
+
+NodeList is not an array it is like a array but not it does have map in it
+tempList.style.color='green' :- it will give you an error 
+
+so do this:-
+
+tempList[0].style.color='green'
+'green'
+
+
+in querySelector you can change its color directly 
+but not in querySelectorAll you have to specify which h1 or NodeList
+
+
+4.
+document.getElementsByClassName('list-item')
+it provide this:-
+HTMLCollection []
+WE cannot loop on it so we have to convert this into Array
+but now it is give:=
+tempList.forEach(function(inp){
+    console.log(inp);
+});
+
+
+
+
+
+
+5.
+..JS is a syncronous means on eby on things has to done or we can say 
+that every event has to be done in a sequential manner
+..it is a single threaded lang :-slow
+(Behavoiur of default js)
+
+
+6.EXECUTION CONTEXT
+..exectue one lin eof code at a time
+..Each operation waits for the last on eto complete before executing
+
+
+7.BLOCKING CODE AND NON-BLOCKING COD
+..block the flow  |  ..do not block the code
+of program        |
+..read the file   |  ..read the file async
+sync              |
+                  |
+photo of API IN TELEGRAM lecture:-37
+
+8.API :- they are just a way of communication between different language or systems
+it could be in java to js or from frontend to backend
+
+
+API of github:-api.github.com/users/your github name:-https://api.github.com/users/riyaupadhyay2311
+API:-
+randomuser.me:- copy from this and then use json fromatter for easy the struture of api
+
+Year ago they request for API by  using XMLHttpRequest :- by these we can send or recieve messages
+
+::::::::::::::::::PROMISES:::::::::::::::;
+obj represents the eventual completion or failure of an asynchronous operation and its resulting value
+queue mein opersation lage hue h jruri nahi ki wo abhi complete hi jaye
+complete in furture
+
+
+
+:::Has three state :-
+1. Pending
+2. Fulfilleed
+3. Rejected
+
+
+
+
+:::::::::::::::::::FETCH::::::::::::::
+.. fetch() is a  method start the process of fetching a resourses from the network , returning a promise which is fulfilled once the response is available
+
+
+Question :- is a request has been taken from promise and an error occur Error 404 then you get this where from resolve aor reject
+...it is not an error it is a response and it will an error only when the request is not gone to browser

@@ -1,0 +1,64 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    marks<input type ="text" id ="t1">
+    <button value ="click"  onclick="fun1()">Click Here</button>
+    <p id="p1"></p>
+
+
+    <script>
+           function fun1(){
+               let res;
+
+               let num = parseInt(document.getElementById("t1").value);
+               if(num >50){
+               res = confirm("goof");
+               }
+
+               else{
+                res = confirm("need improvement");
+                document.getElementById("p1").innerText = "Your response: " + res;
+               }
+           }
+    
+    </script>
+</body>
+</html>-->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eligibility Check</title>
+</head>
+<body>
+    <h2>Eligibility Form</h2>
+    
+    NAME: <input type="text" id="name"><br><br>
+    AGE: <input type="text" id="age"><br><br>
+
+    <button onclick="func()">Check Eligibility</button>
+
+    <p id="result"></p>
+
+    <script>
+        function func() {
+            let name = document.getElementById("name").value;
+            let age = parseInt(document.getElementById("age").value);
+
+            if (age > 18) {
+                document.getElementById("result").innerText = name + "age is " + age + " is Eligible for coding ";
+            } else {
+                document.getElementById("result").innerText = name +  "age is " + age  +  " is Not eligible ";
+            }
+        }
+    </script>
+</body>
+</html>

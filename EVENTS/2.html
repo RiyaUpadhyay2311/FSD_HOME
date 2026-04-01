@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>RIYA LEARNING JS</h2>
+    <BUTTON id="stop">STOP</BUTTON>
+</body>
+<SCRIPT>
+    // setTimeout(function(){
+    //     console.log("RIYA UPADHYAY");
+    // },10000)
+
+//     const sayRiya = function(){
+//     console.log("RIYA UPADHYAY");
+//     }
+// setTimeout(sayRiya,2000);//donot execute it sayRiya() just pass the reference becuase it takes handler
+
+let say = function(){
+document.querySelector('h2').innerText = "ok!👍 all right"
+
+}
+
+
+let changeMe = setTimeout(say,4000);//it will done only for one time
+
+
+//for stoping
+
+document.querySelector('#stop').addEventListener('click',function(){
+       clearTimeout(changeMe);
+       console.log("STOPPEDDD");
+})
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</SCRIPT>
+</html>

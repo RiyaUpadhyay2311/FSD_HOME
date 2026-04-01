@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    
+    
+</body>
+<script>
+    const requestURl = 'https://api.github.com/users/riyaupadhyay2311';
+let xhr = new XMLHttpRequest();
+xhr.open('GET',requestURl);//not by these open get call
+//console.log(xhr.readyState);//for state shows the state as 1 but now for always bcz they can change 
+//so for tracking these we can use the following
+
+xhr.onreadystatechange = function(){
+console.log(xhr.readyState);
+
+if(xhr.readyState === 4){//jb iski starte 4 phoch jati to mujhe kuch kaam krna
+     console.log(responseText);//we get a response as a return statement
+}
+}
+
+
+
+xhr.send();//now the open has been called
+</script>
+</html>
